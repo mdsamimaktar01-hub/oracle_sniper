@@ -8,7 +8,7 @@ name: OCI A1 Sniper
 on:
   schedule:
     # Every 15 min, offset from the top of the hour (GitHub delays or drops more runs at :00).
-    - cron: "7 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -60,7 +60,7 @@ jobs:
           DISPLAY_NAME: ${{ vars.DISPLAY_NAME }}
           RUN_MINUTES: ${{ vars.RUN_MINUTES }}
           RETRY_INTERVAL_SECONDS: ${{ vars.RETRY_INTERVAL_SECONDS }}
-        run: python oracle_sniper.py 
+        run: python oracle_sniper.py
 
       - name: Disable this workflow (instance obtained)
         if: steps.snipe.outputs.done == 'true'
